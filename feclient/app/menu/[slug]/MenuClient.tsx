@@ -55,7 +55,7 @@ export default function MenuClient({
 
   const filteredProducts = useMemo(() => {
     if (!activeCategory) return visibleProducts;
-    return visibleProducts.filter((p) => p.categoryId._id === activeCategory);
+    return visibleProducts.filter((p) => p.categoryId?._id === activeCategory);
   }, [visibleProducts, activeCategory]);
 
   const activeCategories = useMemo(

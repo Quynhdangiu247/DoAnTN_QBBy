@@ -43,6 +43,7 @@ function Category() {
   const handleEdit = (record) => {
     setSelectedCategory(record);
     setModalOpen(true);
+    //console.log(record)
   };
 
   const handleDelete = async (id) => {
@@ -57,12 +58,14 @@ function Category() {
 
   const handleChangeStatus = async (id) => {
     try {
+      console.log(id);
       const response = await changeStatusCategory(id);
       toast.success("Cập nhật thành công", response.message);
       setReload((prev) => !prev);
     } catch (error) {
       toast.error("Cập nhật thất bại", error?.response?.data?.message ?? "Đã xảy ra lỗi.");
     }
+
   };
 
   const handleModalSubmit = async (values) => {

@@ -29,7 +29,7 @@ export const createCategory = TryCatch(async (req, res) => {
   })
   await newCategory.save();
   return res.json({
-    message: "Tao đã tạo mới category",
+    message: "Đã tạo mới category",
     category: newCategory
   })
 
@@ -42,7 +42,7 @@ export const getCategoryById = TryCatch(async (req, res) => {
   const category = await Category.findById(id);
   console.log("Đã lấy ra category theo id", category);
   return res.json({
-    message: "Tao đã lấy ra category theo id",
+    message: "Đã lấy ra category theo id",
     category
   })
 
@@ -53,7 +53,7 @@ export const deleteCategoryById = TryCatch(async (req, res) => {
   await Category.findByIdAndDelete(id);
   console.log("Đã xóa category theo id", id);
   return res.json({
-    message: "Tao đã xóa category theo id",
+    message: "Đã xóa category theo id",
   })
 })
 
