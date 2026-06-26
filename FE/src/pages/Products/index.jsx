@@ -55,14 +55,14 @@ function Products() {
       title: "Hình ảnh",
       dataIndex: ["images", "imageUrl"],
       key: "image",
-      width: 80,
+      width: 200,
       align: "center",
       render: (imageUrl) =>
         imageUrl ? (
-          <Image width={50} height={50} src={imageUrl} style={{ objectFit: "cover", borderRadius: 4 }} />
+          <Image width={160} height={120} src={imageUrl} style={{ objectFit: "cover", borderRadius: 8 }} />
         ) : (
-          <div style={{ width: 50, height: 50, background: "#f0f0f0", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <ImageIcon size={20} color="#ccc" />
+          <div style={{ width: 160, height: 120, background: "#f0f0f0", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <ImageIcon size={28} color="#ccc" />
           </div>
         ),
     },

@@ -5,19 +5,27 @@ export interface NewsImage {
 
 export interface NewsAuthor {
   _id: string;
-  name: string;
+  fullName: string;
+  avatar?: string;
 }
 
-export interface News {
+export interface NewsDto {
   _id: string;
+
   title: string;
   summary: string;
   content: string;
+
   thumbnail: NewsImage;
+
   listImages: NewsImage[];
+
   status: boolean;
-  author: NewsAuthor;
+
+  author: NewsAuthor | string;
+
   viewCount: number;
+
   createdAt: string;
   updatedAt: string;
 }

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Layout/Header/header";
 import Footer from "@/components/Layout/Footer/footer";
 import AOSProvider from "@/components/Provider/AOSProvider";
+import ScrollToTop from "@/components/UI/ScrollToTop";
 const montserrat = Montserrat({
   subsets: ["latin", "vietnamese"],
   variable: "--font-montserrat",
@@ -36,6 +37,7 @@ export default function RootLayout({
         <Header />
           {children}
           <Footer />
+          <ScrollToTop />
         </AOSProvider>
       </body>
     </html>

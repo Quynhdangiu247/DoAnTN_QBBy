@@ -8,6 +8,13 @@ import CreateProduct from "../pages/Products/createProduct";
 import Tables from "../pages/Tables";
 import Kiosk from "../pages/Kiosk";
 import ProcessOrder from "../pages/ProcessOrder";
+import News from "../pages/News";
+import CreateNews from "../pages/News/create";
+import EditNews from "../pages/News/edit";
+import DeleteNews from "../pages/News/delete";
+
+
+
 export const routes = [
   {
     path: "/",
@@ -41,6 +48,23 @@ export const routes = [
         path: "tables",
         element: <Tables />,
       },
+      {
+        path: "news",
+        element: <News />,
+      },
+      {
+        path: "news/create",
+        element: <CreateNews />,
+      },
+      {
+        path: "news/edit/:id",
+        element: <EditNews />,
+      },
+      {
+        path: "news/delete/:id",
+        element: <DeleteNews />,
+      },
+
     ],
   },
 

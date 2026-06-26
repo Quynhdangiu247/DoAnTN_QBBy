@@ -104,23 +104,23 @@ function Topping() {
       title: "Hình ảnh",
       dataIndex: "imageUrl",
       key: "imageUrl",
-      width: 100,
+      width: 200,
       align: "center",
       render: (imageUrl) =>
         imageUrl ? (
           <Image
-            width={50}
-            height={50}
+            width={160}
+            height={120}
             src={imageUrl}
-            style={{ objectFit: "cover", borderRadius: 4 }}
+            style={{ objectFit: "cover", borderRadius: 8 }}
           />
         ) : (
           <div
             style={{
-              width: 50,
-              height: 50,
+              width: 160,
+              height: 120,
               background: "#f0f0f0",
-              borderRadius: 4,
+              borderRadius: 8,
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",

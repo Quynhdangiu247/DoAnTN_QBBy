@@ -245,13 +245,20 @@ function CreateProduct() {
           {/* CỘT PHẢI */}
           <Col span={8}>
             <Card title="Hình ảnh sản phẩm" variant="borderless" style={{ marginBottom: 24, borderRadius: 8 }}>
+              <style>{`
+                .large-upload-product .ant-upload.ant-upload-select,
+                .large-upload-product .ant-upload-list-item-container {
+                  width: 100% !important;
+                  height: 200px !important;
+                }
+              `}</style>
               {isEdit && currentImageUrl && fileList.every((f) => !f.originFileObj) && (
                 <div style={{ marginBottom: 12 }}>
                   <Image
-                    width={100}
-                    height={100}
+                    width="100%"
+                    height={200}
                     src={currentImageUrl}
-                    style={{ objectFit: "cover", borderRadius: 4 }}
+                    style={{ objectFit: "cover", borderRadius: 8 }}
                   />
                   <div style={{ fontSize: 12, color: "#999", marginTop: 4 }}>
                     Ảnh hiện tại — tải ảnh mới để thay thế
@@ -259,6 +266,7 @@ function CreateProduct() {
                 </div>
               )}
               <Upload
+                className="large-upload-product"
                 listType="picture-card"
                 maxCount={1}
                 fileList={fileList.filter((f) => f.originFileObj)}

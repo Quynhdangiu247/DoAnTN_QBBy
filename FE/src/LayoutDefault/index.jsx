@@ -8,6 +8,7 @@ import {
   AppstoreOutlined,
   PlusCircleOutlined,
   TableOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import { Layout, Menu, Button, Modal } from "antd";
 import { Link, Outlet, useNavigate } from "react-router-dom";
@@ -150,6 +151,11 @@ function LayoutDefault() {
                 key: "tables",
                 icon: <TableOutlined />,
                 label: <Link to="/tables">Bàn</Link>,
+              },
+              {
+                key: "news",
+                icon: <FileTextOutlined />,
+                label: <Link to="/news">Tin tức</Link>,
               },
             ]}
           />

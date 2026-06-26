@@ -104,14 +104,21 @@ function ModalTopping({ open, onClose, onSubmit, initialData, loading }) {
 </Form.Item>
 
         <Form.Item name="uploadImage" label="Hình ảnh Topping">
+          <style>{`
+            .large-upload-topping .ant-upload.ant-upload-select,
+            .large-upload-topping .ant-upload-list-item-container {
+              width: 100% !important;
+              height: 160px !important;
+            }
+          `}</style>
           {/* Hiển thị ảnh hiện tại khi edit và chưa chọn ảnh mới */}
           {isEdit && initialData?.imageUrl && fileList.every((f) => !f.originFileObj) && (
             <div style={{ marginBottom: 8 }}>
               <Image
-                width={80}
-                height={80}
+                width="100%"
+                height={160}
                 src={initialData.imageUrl}
-                style={{ objectFit: "cover", borderRadius: 4 }}
+                style={{ objectFit: "cover", borderRadius: 8 }}
               />
               <div style={{ fontSize: 12, color: "#999", marginTop: 4 }}>
                 Ảnh hiện tại — tải ảnh mới để thay thế
@@ -119,6 +126,7 @@ function ModalTopping({ open, onClose, onSubmit, initialData, loading }) {
             </div>
           )}
           <Upload
+            className="large-upload-topping"
             listType="picture-card"
             maxCount={1}
             fileList={fileList.filter((f) => f.originFileObj)}

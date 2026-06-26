@@ -128,33 +128,6 @@ function Tables() {
       render: (capacity) => `${capacity} người`,
     },
     {
-      title: "Trạng thái",
-      dataIndex: "status",
-      key: "status",
-      align: "center",
-      width: 180,
-      render: (status, record) => (
-        <Select
-          value={status}
-          style={{ width: 160 }}
-          onChange={(val) => handleChangeStatus(record._id, val)}
-          options={[
-            { value: "available", label: "Trống" },
-            { value: "occupied",  label: "Đang phục vụ" },
-            { value: "reserved",  label: "Đã đặt trước" },
-          ]}
-          optionRender={(opt) => {
-            const cfg = STATUS_CONFIG[opt.value];
-            return <Tag color={cfg.color}>{cfg.text}</Tag>;
-          }}
-          labelRender={({ value }) => {
-            const cfg = STATUS_CONFIG[value] ?? STATUS_CONFIG.available;
-            return <Tag color={cfg.color} style={{ margin: 0 }}>{cfg.text}</Tag>;
-          }}
-        />
-      ),
-    },
-    {
       title: "Hoạt động",
       dataIndex: "isActive",
       key: "isActive",
